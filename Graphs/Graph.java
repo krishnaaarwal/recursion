@@ -1,6 +1,8 @@
 package Graphs;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class Graph {
     private class Edge{
@@ -49,4 +51,36 @@ public class Graph {
         graph[6].add(new Edge(6,4,8));
     }
 
+    //BFS TRAVERSAL
+    public void bfs(Integer source,ArrayList<Edge>[] graph){
+        Queue<Integer> queue = new LinkedList<>();
+        int[] visited = new int[vertices+1];
+        StringBuilder traversal = new StringBuilder();
+
+        queue.offer(source);
+        visited[source] = 1;
+
+        while(!queue.isEmpty()){
+            int polled = queue.poll();
+            traversal.append(polled + "->");
+
+            ArrayList<Edge> neighbours = graph[polled];
+
+            for (Edge edge : neighbours){
+                int neighbour = edge.neighbour;
+
+                if(visited[neighbour] == 0){
+                    queue.offer(neighbour);
+                    visited[neighbour] = 1;
+                }
+            }
+        }
+        traversal.delete(traversal.length()-2,traversal.length()); //Excluded range
+        System.out.println(traversal);
+    }
+
+    public static void main(String[] args) {
+        Graph graph = new Graph();
+        graph.bfs(1,graph.graph);
+    }
 }
