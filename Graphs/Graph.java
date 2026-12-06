@@ -18,10 +18,14 @@ public class Graph {
     }
 
     int vertices = 7;
+    int vertices2 = 9;
+
     ArrayList<Edge>[] graph;
+    ArrayList<Edge>[] graph1;
 
     Graph(){
         graph = new ArrayList[vertices];
+        graph1 = new ArrayList[vertices2];
 
         for (int i = 0; i < vertices; i++) {
             graph[i] = new ArrayList<Edge>();
@@ -49,6 +53,34 @@ public class Graph {
 
         graph[6].add(new Edge(6,5,3));
         graph[6].add(new Edge(6,4,8));
+
+        for (int i = 0; i < vertices2; i++) {
+            graph1[i] = new ArrayList<Edge>();
+        }
+
+        graph1[1].add(new Edge(1,2,1));
+        graph1[1].add(new Edge(1,3,1));
+
+        graph1[2].add(new Edge(2,5,1));
+        graph1[2].add(new Edge(2,6,1));
+        graph1[2].add(new Edge(2,1,1));
+
+        graph1[3].add(new Edge(3,1,1));
+        graph1[3].add(new Edge(3,7,1));
+        graph1[3].add(new Edge(3,4,1));
+
+        graph1[4].add(new Edge(4,3,1));
+        graph1[4].add(new Edge(4,8,1));
+
+        graph1[5].add(new Edge(5,2,1));
+
+        graph1[6].add(new Edge(6,2,1));
+
+        graph1[7].add(new Edge(7,3,1));
+        graph1[7].add(new Edge(7,8,1));
+
+        graph1[8].add(new Edge(8,4,1));
+        graph1[8].add(new Edge(8,7,1));
     }
 
     //BFS TRAVERSAL
@@ -79,8 +111,37 @@ public class Graph {
         System.out.println(traversal);
     }
 
+    //DFS TRAVERSAL
+    public ArrayList<Integer> dfs(Integer source, ArrayList<Edge>[] graph){
+        int[] visited = new int[vertices2+1];
+        ArrayList<Integer> ans = new ArrayList<>();
+
+        return dfsHelper(source,graph,visited,ans);
+    }
+
+    private ArrayList<Integer> dfsHelper(int vertex, ArrayList<Graph.Edge>[] graph, int[] visited, ArrayList<Integer> ans){
+        if(visited[vertex] == 1){
+            return ans;
+        }
+
+        ans.add(vertex);
+        visited[vertex] = 1;
+
+        ArrayList<Edge> neighbours = graph[vertex];
+
+        for(Edge edge : neighbours){
+            Integer neighbour = edge.neighbour;
+            dfsHelper(neighbour,graph,visited,ans);
+        }
+
+        return ans;
+    }
+
     public static void main(String[] args) {
         Graph graph = new Graph();
         graph.bfs(1,graph.graph);
+
+        Graph graph1 = new Graph();
+        System.out.println(graph1.dfs(1,graph.graph1));
     }
 }
