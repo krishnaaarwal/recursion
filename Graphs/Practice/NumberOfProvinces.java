@@ -9,7 +9,7 @@ public class NumberOfProvinces {
             int v = isConnected.length;
 
             boolean[] isVisited = new boolean[v];
-            Queue<Integer> queue = new gLinkedList<>();
+            Queue<Integer> queue = new LinkedList<>();
 
             for (int i = 0; i < v; i++) {
                 if (!isVisited[i]) {
