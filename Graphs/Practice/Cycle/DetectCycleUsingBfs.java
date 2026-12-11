@@ -80,8 +80,37 @@ public class DetectCycleUsingBfs {
         return false;
     }
 
+    public boolean isCycleDfs(ArrayList<Edge>[] graph,int sourceVertex){
+        boolean[] visited  = new boolean[graph.length];
+        return isCycleDfs(graph,sourceVertex,-1,visited);
+    }
+
+    public boolean isCycleDfs(ArrayList<Edge>[] graph,int sourceVertex,int whereItCameFrom, boolean[] visited ){
+
+        visited[sourceVertex] = true;
+
+            for (Edge nbr : graph[sourceVertex]){
+                int nbrVertex = nbr.neighbour;
+
+                if(!visited[nbrVertex]){
+                    boolean cycle = isCycleDfs(graph,nbrVertex,sourceVertex,visited);
+                    if(cycle)
+                        return cycle;
+                }else if (nbrVertex != whereItCameFrom) {
+                    //Means visited is true but it is not parent. means it can be cycle
+                    return true;
+                }
+
+            }
+
+        return false;
+    }
+
+
     public static void main(String[] args) {
         DetectCycleUsingBfs graph = new DetectCycleUsingBfs();
         System.out.println(graph.isCycle(graph.graph,1));
+
+        System.out.println(graph.isCycleDfs(graph.graph,1));
     }
 }
