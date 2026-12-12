@@ -50,7 +50,7 @@ public class HamiltonianCycle {
 
     }
 
-    public void hamiltonianCycle(ArrayList<Edge>[] graph,int source,boolean[] visited, int count,String path){
+    public void hamiltonianPath(ArrayList<Edge>[] graph,int source,boolean[] visited, int count,String path){
         if(count == graph.length){
             System.out.println(path+source);
             return;
@@ -62,11 +62,42 @@ public class HamiltonianCycle {
             int nbr = edge.neighbour;
 
             if(!visited[nbr]) {
-                hamiltonianCycle(graph, nbr, visited, count + 1,path + source);
+                hamiltonianPath(graph, nbr, visited, count + 1,path + source);
             }
         }
 
         visited[source] = false;
+    }
+
+    public boolean hamiltonianCycle(ArrayList<Edge>[] graph,int source,boolean[] visited, int count,String path,int start){
+        if(count == graph.length){
+
+            for(Edge edge : graph[source]){
+                int nbr = edge.neighbour;
+
+                if(nbr == start) {
+                    System.out.println(path+source + nbr);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        visited[source] = true;
+
+        boolean cycle = false;
+
+        for(Edge edge : graph[source]){
+            int nbr = edge.neighbour;
+
+            if(!visited[nbr]) {
+                cycle =  hamiltonianCycle(graph, nbr, visited, count + 1,path + source,start);
+            }
+        }
+
+        visited[source] = false;
+
+        return cycle;
     }
 
     public static void main(String[] args) {
@@ -74,6 +105,8 @@ public class HamiltonianCycle {
         ArrayList<Edge>[] graph = hamiltonianCycle.graph;
 
         boolean[] visited = new boolean[graph.length];
-        hamiltonianCycle.hamiltonianCycle(graph,0,visited,1,"");
+        hamiltonianCycle.hamiltonianPath(graph,0,visited,1,"");
+
+        System.out.println(hamiltonianCycle.hamiltonianCycle(graph,0,visited,1,"",0));
     }
 }
