@@ -1,11 +1,10 @@
 package Graphs.Practice.Cycle;
 
-import java.awt.*;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Queue;
 
-public class DetectCycleUsingBfs {
+public class DetectCycle {
     private class Edge{
         int source;
         int neighbour;
@@ -20,7 +19,7 @@ public class DetectCycleUsingBfs {
 
     ArrayList<Edge>[] graph;
 
-    DetectCycleUsingBfs(){
+    DetectCycle(){
         graph = new ArrayList[vertices];
         for (int i = 0; i < graph.length; i++) {
             graph[i] = new ArrayList<>();
@@ -108,7 +107,7 @@ public class DetectCycleUsingBfs {
 
 
     public static void main(String[] args) {
-        DetectCycleUsingBfs graph = new DetectCycleUsingBfs();
+        DetectCycle graph = new DetectCycle();
         System.out.println(graph.isCycle(graph.graph,1));
 
         System.out.println(graph.isCycleDfs(graph.graph,1));
