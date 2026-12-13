@@ -49,6 +49,37 @@ public class BipatiteGraph {
 
     }
 
+    public boolean isBipatiteWrapper(ArrayList<Edge>[] graph, int sourceVertex){
+        int[] visited = new int[graph.length];
+
+        for (int i = 0; i < graph.length; i++) {
+            visited[i] = -1;
+        }
+
+        return isBipatiteDfs(graph, sourceVertex, 0, visited);
+    }
+    public boolean isBipatiteDfs(ArrayList<Edge>[] graph, int sourceVertex, int color, int[] visited){
+
+        visited[sourceVertex] = color;
+
+            for (Edge nbr : graph[sourceVertex]){
+                int nbrVertex = nbr.neighbour;
+
+                if (visited[nbrVertex] == -1) {
+                    if (!isBipatiteDfs(graph, nbrVertex, 1 - color, visited)) {
+                        return false;
+                    }
+                }else {
+                    if(visited[nbrVertex] == visited[sourceVertex]){
+                        return false;
+                    }
+                }
+            }
+
+        return true;
+    }
+
+
     public boolean isBipatite(ArrayList<Edge>[] graph, int sourceVertex){
         Queue<Integer> queue = new ArrayDeque<>();
         int[] visited = new int[graph.length];
@@ -81,7 +112,7 @@ public class BipatiteGraph {
 
     public static void main(String[] args) {
         BipatiteGraph bipatiteGraph = new BipatiteGraph();
-        System.out.println(bipatiteGraph.isBipatite(bipatiteGraph.graph,1));
+        System.out.println(bipatiteGraph.isBipatiteWrapper(bipatiteGraph.graph,1));
     }
 
 }
