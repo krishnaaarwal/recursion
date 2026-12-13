@@ -1,4 +1,4 @@
-package Graphs.Practice;
+package Graphs.Practice.MultiSourceBFS;
 
 import java.util.ArrayDeque;
 import java.util.Queue;
