@@ -2,6 +2,7 @@ package Graphs;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Queue;
 
 public class TopologicalSort {
     private class Edge{
@@ -35,6 +36,40 @@ public class TopologicalSort {
         graph[5].add(new Edge(5,6));
     }
 
+    public void kahnAlgo(ArrayList<Edge>[] graph){
+        int[] indegree = new int[graph.length];
+        Queue<Integer> queue = new ArrayDeque<>();
+
+        for (int i = 0; i < graph.length; i++) {
+            for (Edge edge : graph[i]){
+                int vertex = edge.neighbour;
+
+                indegree[vertex]++;
+            }
+        }
+
+        for (int i = 0; i < indegree.length; i++) {
+            if(indegree[i] == 0){
+                queue.offer(i);
+            }
+        }
+
+        while (!queue.isEmpty()){
+            int polled = queue.poll();
+
+            for (Edge edge : graph[polled]){
+                int nbr = edge.neighbour;
+                indegree[nbr]--;
+
+                if(indegree[nbr] == 0){
+                    queue.offer(nbr);
+                }
+            }
+            System.out.println(polled);
+        }
+
+    }
+
     public void topologicalSort(ArrayList<Edge>[] graph){
         boolean[] visited = new boolean[graph.length];
         ArrayDeque<Integer> stack = new ArrayDeque<>();
@@ -66,6 +101,8 @@ public class TopologicalSort {
 
     public static void main(String[] args) {
         TopologicalSort topologicalSort = new TopologicalSort();
-        topologicalSort.topologicalSort(topologicalSort.graph);
+//        topologicalSort.topologicalSort(topologicalSort.graph);
+
+        topologicalSort.kahnAlgo(topologicalSort.graph);
     }
 }
