@@ -1,4 +1,4 @@
-package Graphs;
+package Graphs.Practice.KahnAlgo;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
