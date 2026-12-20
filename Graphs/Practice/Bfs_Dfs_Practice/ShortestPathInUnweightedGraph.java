@@ -1,4 +1,4 @@
-package Graphs.Practice;
+package Graphs.Practice.Bfs_Dfs_Practice;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

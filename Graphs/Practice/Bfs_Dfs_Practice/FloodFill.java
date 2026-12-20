@@ -1,4 +1,4 @@
-package Graphs.Practice;
+package Graphs.Practice.Bfs_Dfs_Practice;
 
 public class FloodFill {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
