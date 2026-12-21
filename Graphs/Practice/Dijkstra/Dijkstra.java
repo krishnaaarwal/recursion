@@ -1,8 +1,6 @@
 package Graphs.Practice.Dijkstra;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.PriorityQueue;
+import java.util.*;
 
 public class Dijkstra {
     private class Edge{
@@ -60,6 +58,86 @@ public class Dijkstra {
         }
     }
 
+    public int[] dijkstra(ArrayList<Edge>[] graph, int s,int dest,int[] dist){
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+                (p,q) -> {
+                    if(p[0] != q[0]){
+                        return Integer.compare(p[0], q[0]);
+                    }else {
+                        return Integer.compare(p[1],q[1]);
+                    }
+                }
+        );
+        dist[s] = 0;
+        pq.offer(new int[]{0,s});
+
+        while (!pq.isEmpty()){
+            int[] polled = pq.poll();
+            int d = polled[0];
+            int node = polled[1];
+
+            if (d > dist[node]) continue;
+
+            for (Edge edge : graph[node]){
+                int nbr = edge.destination;
+
+                if(dist[nbr] > edge.weight + d){
+                    dist[nbr] = edge.weight + d;
+
+                    pq.offer(new int[]{edge.weight + d,nbr});
+                }
+            }
+        }
+        return dist;
+    }
+
+    public List<Integer> dijkstraPath(ArrayList<Edge>[] graph, int s, int dest) {
+        int n = graph.length;
+        int[] dist = new int[n];
+        int[] parent = new int[n];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        Arrays.fill(parent, -1);
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+                (p, q) -> Integer.compare(p[0], q[0])
+        );
+
+        dist[s] = 0;
+        pq.offer(new int[]{0, s});
+
+        while (!pq.isEmpty()) {
+            int[] polled = pq.poll();
+            int d = polled[0];
+            int node = polled[1];
+
+            if (d > dist[node]) continue;
+
+            for (Edge edge : graph[node]) {
+                int nbr = edge.destination;
+                int newDist = d + edge.weight;
+
+                if (newDist < dist[nbr]) {
+                    dist[nbr] = newDist;
+                    parent[nbr] = node; // remember where the better distance came from
+                    pq.offer(new int[]{newDist, nbr});
+                }
+            }
+        }
+
+        // Reconstruct path from dest -> s
+        List<Integer> path = new ArrayList<>();
+        if (dist[dest] == Integer.MAX_VALUE) {
+            return path; // unreachable
+        }
+
+        for (int curr = dest; curr != -1; curr = parent[curr]) {
+            path.add(curr);
+        }
+
+        Collections.reverse(path);
+        return path;
+    }
+
     public List<Integer> dijkstra(ArrayList<Edge>[] graph, int s,int dest){
         boolean[] visited = new boolean[graph.length];
         PriorityQueue<Node> pq= new PriorityQueue<>(
@@ -102,6 +180,15 @@ public class Dijkstra {
 
     public static void main(String[] args) {
         Dijkstra dijkstra = new Dijkstra();
+        int[] dist = new int[dijkstra.graph.length];
+        for (int i = 0; i < dist.length; i++) {
+            dist[i] = Integer.MAX_VALUE;
+        }
+
+        int[] ans = dijkstra.dijkstra(dijkstra.graph, 0,6,dist);
+        System.out.println(Arrays.toString(ans));
+
+        System.out.println(dijkstra.dijkstraPath(dijkstra.graph, 0,6));
         System.out.println(dijkstra.dijkstra(dijkstra.graph, 0,6));
     }
 }
